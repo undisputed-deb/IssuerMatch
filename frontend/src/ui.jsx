@@ -123,8 +123,8 @@ export function Button({ children, tone = 'primary', busy, ...props }) {
 
 export function PageTitle({ title, children }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4">
+      <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">{title}</h1>
       <div className="text-sm text-soft">{children}</div>
     </header>
   );
@@ -185,8 +185,8 @@ export function Input({ label, wide, hint, ...props }) {
 
 export function Section({ title, children }) {
   return (
-    <fieldset className="grid gap-4 border-t border-rule pt-4 sm:col-span-2 sm:grid-cols-2">
-      <legend className="pr-3 text-lg font-semibold">{title}</legend>
+    <fieldset className="grid gap-4 rounded-xl border border-rule bg-sheet p-4 sm:col-span-2 sm:grid-cols-2">
+      <legend className="bg-paper px-3 text-base font-medium">{title}</legend>
       {children}
     </fieldset>
   );

@@ -34,6 +34,10 @@ export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, envDir, 'VITE_'), ...process.env };
   return {
     envDir,
+    // Keep font requests same-origin under the production font-src 'self' policy.
+    build: {
+      assetsInlineLimit: (filePath) => /\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined,
+    },
     plugins: [react(), tailwindcss(), contentSecurityPolicy(env)],
     server: { port: 5173, strictPort: true },
   };

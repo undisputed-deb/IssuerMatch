@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { signIn, signUp } from '../api.js';
 import { Button, ErrorBox, Field, control } from '../ui.jsx';
+import LoginCrowd from './LoginCrowd.jsx';
 import './Login.css';
 
 const EMPTY = { fullName: '', email: '', password: '', role: 'ISSUER' };
@@ -61,22 +62,29 @@ export default function Login({ onSignedIn }) {
 
   return (
     <main className="auth-layout grid min-h-screen lg:grid-cols-[55fr_45fr]">
-      <section className="auth-brand flex flex-col justify-between bg-ink px-6 py-5 text-white sm:px-8 sm:py-7 lg:px-16 lg:py-10">
+      <section className="auth-brand flex flex-col justify-between px-6 py-5 text-white sm:px-8 sm:py-7 lg:px-16 lg:py-10">
+        <LoginCrowd />
         <header className="auth-brand-top">
-          <p className="font-mono text-xl font-semibold tracking-tight">Issuer<span className="text-amber-300">Match</span></p>
+          <p className="font-mono text-xl font-semibold tracking-tight">Issuer<span className="text-brand">Match</span></p>
+          <p className="auth-mobile-hook">Stop pitching 200 funds that never write your check.</p>
         </header>
 
         <div className="auth-brand-middle flex flex-1 flex-col justify-center">
+          <p className="auth-hook-kicker"><span aria-hidden="true" />Founder-first matching</p>
           <h1 className="max-w-lg text-3xl leading-tight font-semibold tracking-tight sm:text-4xl xl:text-[2.75rem]">
-            Ranked investors, with the evidence behind every rank.
+            Stop pitching 200 funds that never <span className="auth-hook-phrase">write your check.
+              <svg viewBox="0 0 330 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M4 12 C55 7, 108 14, 164 9 S275 5, 326 10" />
+              </svg>
+            </span>
           </h1>
           <p className="mt-5 max-w-[52ch] text-sm leading-6 text-white/65 sm:text-base">
-            Structured raises matched against investor mandates and theses—scored deterministically and reviewed before introductions.
+            Match raises against real mandates, ticket limits, and thesis evidence—ranked deterministically and vetted before introductions.
           </p>
           <ol className="mt-8 max-w-xl space-y-5 border-t border-white/10 pt-7 text-sm leading-6 text-white/75 sm:text-base">
-            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-amber-300">01 —</span><span>An issuer submits a structured funding need.</span></li>
-            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-amber-300">02 —</span><span>A read-only agent gathers thesis evidence; deterministic rules compute each score.</span></li>
-            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-amber-300">03 —</span><span>Review staff approve before matched investor firms see the deal.</span></li>
+            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-brand">01 —</span><span>An issuer submits a structured funding need.</span></li>
+            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-brand">02 —</span><span>A read-only agent gathers thesis evidence; deterministic rules compute each score.</span></li>
+            <li className="flex gap-3"><span className="shrink-0 font-mono text-sm text-brand">03 —</span><span>Review staff approve before matched investor firms see the deal.</span></li>
           </ol>
         </div>
 
@@ -86,69 +94,81 @@ export default function Login({ onSignedIn }) {
       </section>
 
       <section className="auth-panel flex min-w-0 items-center justify-center bg-paper px-4 py-7 sm:px-8 lg:px-10 lg:py-12">
-        <div className="w-full max-w-sm">
-          <div className="auth-card overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm">
-            <div className="auth-mascot-stage">
-              <p className="auth-speech" aria-live="polite" aria-atomic="true">{speech}</p>
-              <AuthAvatar state={avatarState} headTilt={headTilt} pupilX={pupilX} />
-            </div>
-            <div className="px-5 pb-6 sm:px-7 sm:pb-7">
-              <div role="group" aria-label="Sign in or create an account" className="mb-5 flex border-b-2 border-ink">
-                { [['signin', 'Sign in'], ['signup', 'Create account']].map(([key, label]) => (
-                  <button key={key} type="button" aria-pressed={mode === key} onClick={() => switchTo(key)}
-                    className={`min-h-11 flex-1 font-medium transition-colors ${mode === key ? 'bg-ink text-white' : 'text-soft hover:text-ink'}`}>
-                    {label}
-                  </button>
-                )) }
+        <div className="auth-panel-shell">
+          <header className="auth-panel-intro">
+            <p className="auth-panel-kicker"><span aria-hidden="true" />IssuerMatch · Role-based access</p>
+            <h2>One login for the whole raise.</h2>
+          </header>
+
+          <div className="w-full max-w-sm">
+            <div className="auth-card overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm">
+              <div className="auth-mascot-stage">
+                <p className="auth-speech" aria-live="polite" aria-atomic="true">{speech}</p>
+                <AuthAvatar state={avatarState} headTilt={headTilt} pupilX={pupilX} />
               </div>
-              <form onSubmit={submit} className="space-y-4">
-                <h2 className="sr-only">{creating ? 'Create account' : 'Sign in'}</h2>
-                {creating && (
-                  <Field label="Full name">
-                    <input className={control} required maxLength={100} autoComplete="name" value={form.fullName} onChange={set('fullName')} />
-                  </Field>
-                )}
-                <Field label="Email">
-                  <input className={control} required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={set('email')}
-                    onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField(null)} />
-                </Field>
-                <div className="space-y-1">
-                  <label htmlFor="auth-password" className="block text-sm font-medium">Password</label>
-                  <div className="relative" onFocus={() => setFocusedField('password')}
-                    onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedField(null); }}>
-                    <input id="auth-password" className={`${control} pr-20`} required type={showPassword ? 'text' : 'password'} minLength={creating ? 10 : undefined} maxLength={72}
-                      autoComplete={creating ? 'new-password' : 'current-password'} value={form.password} onChange={set('password')} />
-                    <button type="button" aria-pressed={showPassword} aria-label={showPassword ? 'Mask characters' : 'Show characters'}
-                      onClick={() => setShowPassword((visible) => !visible)}
-                      className="absolute right-1 top-1 min-h-9 rounded-sm px-3 text-sm font-medium text-brand hover:bg-paper focus-visible:outline">
-                      {showPassword ? 'Hide' : 'Show'}
+              <div className="px-5 pb-6 sm:px-7 sm:pb-7">
+                <div role="group" aria-label="Sign in or create an account" className="mb-5 flex border-b-2 border-ink">
+                  { [['signin', 'Sign in'], ['signup', 'Create account']].map(([key, label]) => (
+                    <button key={key} type="button" aria-pressed={mode === key} onClick={() => switchTo(key)}
+                      className={`min-h-11 flex-1 font-medium transition-colors ${mode === key ? 'bg-ink text-white' : 'text-soft hover:text-ink'}`}>
+                      {label}
                     </button>
-                  </div>
-                  {creating && <span className="text-xs text-soft">At least 10 characters.</span>}
+                  )) }
                 </div>
-                {creating && (
-                  <fieldset>
-                    <legend className="text-sm font-medium">I am an</legend>
-                    <div className="mt-1 grid grid-cols-2 gap-2">
-                      {ROLES.map(([value, label, hint]) => (
-                        <label key={value} className={`cursor-pointer border p-3 ${form.role === value ? 'border-brand bg-sheet ring-2 ring-brand' : 'border-ink/30'}`}>
-                          <input type="radio" name="role" value={value} checked={form.role === value}
-                            onChange={(event) => { set('role')(event); setRolePicked(true); }} className="mr-2" />
-                          <span className="font-medium">{label}</span>
-                          <span className="mt-1 block text-xs text-soft">{hint}</span>
-                        </label>
-                      ))}
+                <form onSubmit={submit} className="space-y-4">
+                  <h2 className="sr-only">{creating ? 'Create account' : 'Sign in'}</h2>
+                  {creating && (
+                    <Field label="Full name">
+                      <input className={control} required maxLength={100} autoComplete="name" value={form.fullName} onChange={set('fullName')} />
+                    </Field>
+                  )}
+                  <Field label="Email">
+                    <input className={control} required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={set('email')}
+                      onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField(null)} />
+                  </Field>
+                  <div className="space-y-1">
+                    <label htmlFor="auth-password" className="block text-sm font-medium">Password</label>
+                    <div className="relative" onFocus={() => setFocusedField('password')}
+                      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusedField(null); }}>
+                      <input id="auth-password" className={`${control} pr-20`} required type={showPassword ? 'text' : 'password'} minLength={creating ? 10 : undefined} maxLength={72}
+                        autoComplete={creating ? 'new-password' : 'current-password'} value={form.password} onChange={set('password')} />
+                      <button type="button" aria-pressed={showPassword} aria-label={showPassword ? 'Mask characters' : 'Show characters'}
+                        onClick={() => setShowPassword((visible) => !visible)}
+                        className="absolute right-1 top-1 min-h-9 rounded-sm px-3 text-sm font-medium text-brand hover:bg-paper focus-visible:outline">
+                        {showPassword ? 'Hide' : 'Show'}
+                      </button>
                     </div>
-                  </fieldset>
-                )}
-                <ErrorBox error={error} />
-                <div className="[&>button]:w-full">
-                  <Button type="submit" busy={busy}>{creating ? 'Create my account' : 'Sign in'}</Button>
-                </div>
-              </form>
+                    {creating && <span className="text-xs text-soft">At least 10 characters.</span>}
+                  </div>
+                  {creating && (
+                    <fieldset>
+                      <legend className="text-sm font-medium">I am an</legend>
+                      <div className="mt-1 grid grid-cols-2 gap-2">
+                        {ROLES.map(([value, label, hint]) => (
+                          <label key={value} className={`cursor-pointer border p-3 ${form.role === value ? 'border-brand bg-sheet ring-2 ring-brand' : 'border-ink/30'}`}>
+                            <input type="radio" name="role" value={value} checked={form.role === value}
+                              onChange={(event) => { set('role')(event); setRolePicked(true); }} className="mr-2" />
+                            <span className="font-medium">{label}</span>
+                            <span className="mt-1 block text-xs text-soft">{hint}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  )}
+                  <ErrorBox error={error} />
+                  <div className="[&>button]:w-full">
+                    <Button type="submit" busy={busy}>{creating ? 'Create my account' : 'Sign in'}</Button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
-          <p className="mt-4 text-center text-xs text-soft">Synthetic data · Not affiliated with any company.</p>
+
+          <footer className="auth-panel-proof">
+            <p className="auth-proof-primary">Issuer, investor, and staff views stay separate.</p>
+            <p className="auth-proof-secondary">Staff review a match before investors see your raise.</p>
+            <p className="auth-proof-disclaimer">Synthetic data · Not affiliated with any company.</p>
+          </footer>
         </div>
       </section>
     </main>

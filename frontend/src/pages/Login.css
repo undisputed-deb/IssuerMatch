@@ -1,7 +1,187 @@
+.auth-brand {
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-brand: #91aaff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #181818;
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+.auth-brand > :not(.auth-crowd) {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-hook-kicker,
+.auth-panel-kicker {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.auth-hook-kicker {
+  margin-bottom: 1rem;
+  color: #b9c9ff;
+}
+
+.auth-hook-kicker > span,
+.auth-panel-kicker > span {
+  width: .42rem;
+  height: .42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #91aaff;
+  box-shadow: 0 0 0 3px rgb(145 170 255 / 13%);
+}
+
+.auth-hook-phrase {
+  position: relative;
+  display: inline;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.auth-hook-phrase svg {
+  position: absolute;
+  right: 0;
+  bottom: -.2em;
+  left: 0;
+  width: 100%;
+  height: .32em;
+  overflow: visible;
+}
+
+.auth-hook-phrase path {
+  fill: none;
+  stroke: #91aaff;
+  stroke-linecap: round;
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.auth-crowd {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(18vh, 14rem);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .5;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 42%, transparent 68%);
+}
+
+.auth-crowd-person {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+
+.auth-crowd-person-inner,
+.auth-crowd-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.auth-crowd-person-inner {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.auth-crowd-person img {
+  object-fit: contain;
+  user-select: none;
+}
+
 .auth-layout {
   width: 100%;
   overflow-x: clip;
   grid-template-rows: auto 1fr;
+}
+
+.auth-panel {
+  background-image: radial-gradient(ellipse at 50% 18%, rgb(63 111 248 / 7%), transparent 40%);
+}
+
+.auth-panel-shell {
+  display: grid;
+  width: 100%;
+  max-width: 28rem;
+  min-height: calc(100vh - 6rem);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: 1.4rem;
+}
+
+.auth-panel-intro,
+.auth-panel-proof {
+  width: 100%;
+  padding-right: .25rem;
+  padding-left: .25rem;
+}
+
+.auth-panel-intro {
+  align-self: end;
+}
+
+.auth-panel-kicker {
+  color: #52627c;
+}
+
+.auth-panel-kicker > span {
+  width: .38rem;
+  height: .38rem;
+  background: #3f6ff8;
+  box-shadow: 0 0 0 3px rgb(63 111 248 / 10%);
+}
+
+.auth-panel-intro h2 {
+  margin-top: .55rem;
+  color: #17233b;
+  font-size: clamp(1.18rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.auth-panel-proof {
+  align-self: start;
+  border-top: 1px solid #e0e5ed;
+  padding-top: .85rem;
+  text-align: left;
+}
+
+.auth-proof-primary {
+  color: #344256;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.auth-proof-secondary {
+  margin-top: .2rem;
+  color: #64748b;
+  font-size: .74rem;
+  line-height: 1.45;
+}
+
+.auth-proof-disclaimer {
+  margin-top: .55rem;
+  color: #7b8493;
+  font-size: .68rem;
+  line-height: 1.4;
 }
 
 .auth-brand,
@@ -11,6 +191,10 @@
 
 .auth-brand-top {
   min-height: 2.5rem;
+}
+
+.auth-mobile-hook {
+  display: none;
 }
 
 .auth-brand-middle {
@@ -242,22 +426,51 @@
     padding: 1rem 1.25rem;
   }
 
+  .auth-crowd {
+    height: 2.5rem;
+    opacity: .18;
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+
+  .auth-crowd-person {
+    scale: .34;
+  }
+
   .auth-brand-middle,
   .auth-brand-footer {
     display: none;
   }
 
   .auth-brand-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     min-height: 2rem;
+    gap: .35rem;
   }
 
   .auth-brand-top > p {
     font-size: 1rem;
   }
 
+  .auth-brand-top > .auth-mobile-hook {
+    display: block;
+    color: rgb(255 255 255 / 78%);
+    font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+  }
+
   .auth-panel {
     align-items: flex-start;
     padding-top: 1rem;
+  }
+
+  .auth-panel-shell {
+    min-height: calc(100dvh - 8rem);
+    gap: 1rem;
   }
 }
 

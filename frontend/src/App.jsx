@@ -55,7 +55,7 @@ export default function App() {
   }
 
   if (invite) {
-    return <Invite token={invite} user={user} onSignedIn={setUser} onJoined={() => leaveInvite('#/deals')} onLeave={() => leaveInvite('')} />;
+    return <div className="app-ui"><Invite token={invite} user={user} onSignedIn={setUser} onJoined={() => leaveInvite('#/deals')} onLeave={() => leaveInvite('')} /></div>;
   }
   if (!user) return <Login onSignedIn={(u) => { window.location.hash = ''; setUser(u); }} />;
   const area = areaOf(user.roles);
@@ -150,35 +150,41 @@ function InvestorArea({ user }) {
 
 function Shell({ user, tabs, active, badge, children }) {
   return (
-    <div className="min-h-screen">
-      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus(); }}
-        className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-sheet focus:p-2">
-        Skip to content
-      </a>
-      <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-1 px-4 py-2">
-          <p className="font-mono text-lg tracking-tight">Issuer<span className="text-amber-300">Match</span></p>
-          <nav aria-label="Main" className="flex flex-wrap">
-            {tabs.map(([key, label, count]) => (
-              <a key={key} href={`#/${key}`} aria-current={active === key ? 'page' : undefined}
-                aria-label={count > 0 ? `${label}, ${count} unanswered question${count === 1 ? '' : 's'}` : undefined}
-                className={`flex min-h-11 items-center border-b-4 px-3 text-sm font-medium transition-colors ${
-                  active === key ? 'border-amber-300 text-white' : 'border-transparent text-white/70 hover:text-white'}`}>
-                {label}
-                {count > 0 && <span aria-hidden="true" className="ml-2 rounded-full bg-amber-300 px-2 py-0.5 text-xs font-semibold text-ink">{count}</span>}
-              </a>
-            ))}
-          </nav>
-          <div className="ml-auto flex items-center gap-3 text-sm text-white/80">
-            <span className="hidden sm:inline">{user.email}</span>
-            {badge && <span className="rounded-sm bg-amber-300 px-1.5 text-xs font-medium text-ink">{badge}</span>}
-            <span className="rounded-sm border border-white/30 px-1.5 font-mono text-xs">{user.roles.join(' ') || 'NO ROLE'}</span>
-            <button type="button" onClick={signOut} className="min-h-11 px-2 underline hover:text-white">Sign out</button>
+    <div className="app-ui min-h-screen">
+      <div className="app-workspace">
+        <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus(); }}
+          className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-sheet focus:p-2">
+          Skip to content
+        </a>
+        <header className="app-shell-header bg-ink text-white">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-2">
+            <p className="font-mono text-lg tracking-tight">Issuer<span className="text-brand">Match</span></p>
+            <nav aria-label="Main" className="flex flex-wrap">
+              {tabs.map(([key, label, count]) => (
+                <a key={key} href={`#/${key}`} aria-current={active === key ? 'page' : undefined}
+                  aria-label={count > 0 ? `${label}, ${count} unanswered question${count === 1 ? '' : 's'}` : undefined}
+                  className={`flex min-h-11 items-center border-b-4 px-3 text-sm font-medium transition-colors ${
+                    active === key ? 'border-brand text-white' : 'border-transparent text-white/70 hover:text-white'}`}>
+                  {label}
+                  {count > 0 && <span aria-hidden="true" className="ml-2 rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-white">{count}</span>}
+                </a>
+              ))}
+            </nav>
+            <div className="ml-auto flex items-center gap-3 text-sm text-white/80">
+              <span className="hidden sm:inline">{user.email}</span>
+              {badge && <span className="rounded-sm bg-amber-300 px-1.5 text-xs font-medium text-ink">{badge}</span>}
+              <span className="rounded-full border border-white/20 px-2 py-1 font-mono text-xs text-white/70">{user.roles.join(' ') || 'NO ROLE'}</span>
+              <button type="button" onClick={signOut} className="min-h-11 px-2 underline hover:text-white">Sign out</button>
+            </div>
           </div>
+        </header>
+        <div className="app-dashboard-shell">
+          <main id="main" tabIndex={-1} className="app-main">
+            <div key={active} className="app-view">{children}</div>
+          </main>
+          <footer className="app-footer text-sm text-soft">Synthetic data. Not affiliated with any company.</footer>
         </div>
-      </header>
-      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-      <footer className="mx-auto max-w-6xl px-4 pb-8 text-sm text-soft">Synthetic data. Not affiliated with any company.</footer>
+      </div>
     </div>
   );
 }

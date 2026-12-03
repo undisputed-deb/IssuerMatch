@@ -44,15 +44,31 @@ Last verified on `edccaa9`: `./mvnw test` 390 pass (95.0% lines / 86.0% branches
 `scripts/e2e.sh offline` 6/6 pass.
 
 ## In progress
-- Left-panel polish passes `npm run build`. Playwright checks against localhost:5173 at 375px and 1280px found no
-  horizontal overflow or console errors; desktop content anchors align at 64px. The local web container returns HTTP 200.
-- Previous `scripts/e2e.sh offline` run passed 4 tests; its team spec failed on the “Only a Managing Director can submit
-  an offer” message assertion, and one follow-up test did not run. No Gemini call.
+- Restyled the authenticated issuer, investor, analyst, and admin shell with floating navigation, a broad glass panel, dark
+  translucent cards, and a custom twilight skyline illustration with a soft sun glow inspired by the supplied references.
+  No bedroom photo. Login and portal workflows are unchanged; the scene drift stops for reduced-motion users.
+- Animos-inspired dark theme covers authenticated app screens. Login now leads with the approved founder-first hook,
+  hand-drawn underline, mobile hook, role-based access framing, and specific trust notes. Auth logic, selectors, and dog
+  behavior are preserved. Walking crowd uses 15 local SVGs with pointer parallax and reduced-motion support.
+- Frontend and Docker web builds pass. Playwright confirms the signed-in admin page has zero horizontal overflow and zero
+  console errors at 375px and 1280px; the table scrolls inside its viewport. Local web returns HTTP 200. Login files were
+  not changed for the glass pass.
+- `frontend` build passed. Offline browser suite passed deal flow, investor signup, issuer signup, and staff smoke; team
+  spec has an existing exact-copy assertion mismatch (“Only a Managing Director can submit an offer”), and one later spec
+  did not run. No Gemini call.
+- Playwright checks on signed-in staff screens at 375px and 1280px found no horizontal overflow or console errors. Local
+  web returns HTTP 200; API and Postgres report healthy. `scripts/e2e-cleanup.sh postgres` removed E2E rows. The cleanup
+  script had no Supabase admin credentials in its environment, so it could not independently check/delete test accounts.
+- Both requested local images built successfully: `docker build -t im-check-api backend` and
+  `docker build -t im-check-web frontend`.
 - `gh` is unavailable, so the latest `images` CI log has not been inspected.
+- Existing `foodwaste-app` owns host port 8080. The local IssuerMatch stack is running with a temporary Compose override in
+  `/tmp/issuermatch-local.override.yml`: API on 8081, web on 5173. Do not stop or change the foodwaste containers.
 
 ## Next steps
-1. Check CI when GitHub CLI access is available (`gh` is not installed here).
-2. No additional Gemini calls. Update README measured results only if the reviewed run metrics change.
+1. User to inspect the signed-in app at `http://localhost:5173` and complete the remaining manual checklist before marking the original finish line complete.
+2. If needed, resolve the offline team spec's existing exact-copy assertion mismatch.
+3. Check CI when GitHub CLI access is available (`gh` is not installed here).
 
 ## Decisions & gotchas
 ### Working rules (from the user)
