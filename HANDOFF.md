@@ -44,6 +44,7 @@ Last verified on `edccaa9`: `./mvnw test` 390 pass (95.0% lines / 86.0% branches
 `scripts/e2e.sh offline` 6/6 pass.
 
 ## In progress
+- README condensed to the product purpose, problem, key capabilities, stack, local setup, and basic checks.
 - Restyled the authenticated issuer, investor, analyst, and admin shell with floating navigation, a broad glass panel, dark
   translucent cards, and a custom twilight skyline illustration with a soft sun glow inspired by the supplied references.
   No bedroom photo. Login and portal workflows are unchanged; the scene drift stops for reduced-motion users.
