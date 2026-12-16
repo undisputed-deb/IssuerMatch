@@ -1,0 +1,32 @@
+# Demo hosting on one server, with HTTPS from Caddy. DOMAIN is the server's name, e.g. 203.0.113.7.sslip.io
+#   DOMAIN=<ip>.sslip.io docker compose --env-file backend/.env -f docker-compose.yml -f docker-compose.prod.yml --profile app up --build -d
+services:
+  api:
+    restart: unless-stopped
+    environment:
+      APP_CORS_ORIGIN: https://app.${DOMAIN:?set DOMAIN}
+      SERVER_FORWARD_HEADERS_STRATEGY: native # behind Caddy: rate limit by visitor address, not by proxy
+  web:
+    restart: unless-stopped
+    build:
+      args:
+        VITE_API_URL: https://api.${DOMAIN}
+  kafka:
+    restart: unless-stopped
+  postgres:
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    profiles: ["app"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # keeps certificates across restarts
+
+volumes:
+  caddy_data:
